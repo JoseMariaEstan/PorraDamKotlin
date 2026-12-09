@@ -12,23 +12,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.elcampico.porra_dam.R
+import org.elcampico.porra_dam.data.DatosdePrueba
+import org.elcampico.porra_dam.data.model.Equipo
+import org.elcampico.porra_dam.data.model.Partido
 import org.elcampico.porra_dam.ui.theme.Porra_damTheme
 
 @Composable
 fun PartidoResultadoCard(
-    nombreLocal: String,
-    inicialesLocal: String,
-    colorLocal: Color,
-    golesLocal: Int?,              // null = aún no se ha jugado
-    nombreVisitante: String,
-    inicialesVisitante: String,
-    colorVisitante: Color,
-    golesVisitante: Int?,
-    pronosticoLocal: Int?,         // null = sin pronóstico
-    pronosticoVisitante: Int?,
-    puntos: Int?,                  // null = sin puntos todavía
+    partido: Partido,
     modifier: Modifier = Modifier
 ) {
+    val pronostico = partido.pronostico
+    val puntos = partido.puntos
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -41,12 +36,14 @@ fun PartidoResultadoCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilaResultado(nombreLocal, inicialesLocal, colorLocal, golesLocal)
-                FilaResultado(nombreVisitante, inicialesVisitante, colorVisitante, golesVisitante)
+                FilaResultado(partido.local, partido.golesLocal)
+                FilaResultado(partido.visitante, partido.golesVisitante)
                 Text(
-                    text = if (pronosticoLocal != null && pronosticoVisitante != null)
-                        stringResource(R.string.tu_porra, pronosticoLocal, pronosticoVisitante)
-                    else stringResource(R.string.sin_pronostico),
+                    text = when {
+                        pronostico == null -> stringResource(R.string.sin_pronostico)
+                        !partido.jugado -> stringResource(R.string.tu_porra, pronostico.local, pronostico.visitante) + " · aún no se ha jugado"
+                        else -> stringResource(R.string.tu_porra, pronostico.local, pronostico.visitante)
+                    },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -63,14 +60,14 @@ fun PartidoResultadoCard(
 }
 
 @Composable
-private fun FilaResultado(nombre: String, iniciales: String, color: Color, goles: Int?) {
+private fun FilaResultado(equipo: Equipo, goles: Int?) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        EscudoEquipo(iniciales, color, tamano = 28.dp)
-        Text(nombre, modifier = Modifier.weight(1f))
+        EscudoEquipo(equipo.iniciales, Color(equipo.color), tamano = 28.dp)
+        Text(equipo.nombre, modifier = Modifier.weight(1f))
         Text(goles?.toString() ?: "-", fontWeight = FontWeight.Bold)
     }
 }
@@ -80,11 +77,8 @@ private fun FilaResultado(nombre: String, iniciales: String, color: Color, goles
 private fun PartidoResultadoCardPreview() {
     Porra_damTheme {
         PartidoResultadoCard(
-        "Atlético Marina", "AM", Color(0xFFB3261E), 2,
-        "Racing Costa", "RC", Color(0xFF1565C0), 1,
-        pronosticoLocal = 2, pronosticoVisitante = 1, puntos = 8,
-        modifier = Modifier.padding(16.dp)
-    )
+            partido = DatosdePrueba.resultados.first(),
+            modifier = Modifier.padding(16.dp)
+        )
     }
 }
-
