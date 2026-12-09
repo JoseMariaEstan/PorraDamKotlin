@@ -1,105 +1,188 @@
 package org.elcampico.porra_dam.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import org.elcampico.porra_dam.data.DatosdePrueba
+import org.elcampico.porra_dam.data.model.Participante
+import org.elcampico.porra_dam.ui.clasificacion.FiltroClasificacion
+import org.elcampico.porra_dam.ui.componentes.FilaClasificacion
+import org.elcampico.porra_dam.ui.componentes.FiltroChips
 import org.elcampico.porra_dam.ui.theme.Porra_damTheme
 
 @Composable
 fun Clasificacion(
-    alias: String,
+    filas: List<IndexedValue<Participante>>,   // index = puesto - 1
+    total: Int,
+    formulario: Participante,
+    editando: Boolean,
+    sePuedeGuardar: Boolean,
+    busqueda: String,
+    filtro: FiltroClasificacion,
+    onCambio: (Participante) -> Unit,
+    onGuardar: () -> Unit,
+    onLimpiar: () -> Unit,
+    onBuscar: (String) -> Unit,
+    onFiltro: (FiltroClasificacion) -> Unit,
+    onEditar: (Participante) -> Unit,
+    onBorrar: (Participante) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(
-            text = "Clasificación general",
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = "10 participantes",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        // ---- Clasificación fija: cambia aquí posiciones, nombres y puntos ----
-        FilaClasificacion(1, "Lucía", 34)
-        FilaClasificacion(2, "Hugo", 31)
-        FilaClasificacion(3, "Martina", 30)
-        FilaClasificacion(4, "Pablo", 28)
-        FilaClasificacion(5, alias, 26, esYo = true)
-        FilaClasificacion(6, "Sara", 25)
-        FilaClasificacion(7, "Álex", 22)
-        FilaClasificacion(8, "Paula", 19)
-        FilaClasificacion(9, "Adrián", 15)
-        FilaClasificacion(10, "Carmen", 12)
+        item {
+            Column {
+                Text(
+                    text = "Clasificación general",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "$total participantes",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        item {
+            FormularioParticipante(
+                participante = formulario,
+                editando = editando,
+                sePuedeGuardar = sePuedeGuardar,
+                onCambio = onCambio,
+                onGuardar = onGuardar,
+                onLimpiar = onLimpiar
+            )
+        }
+        item {
+            OutlinedTextField(
+                value = busqueda,
+                onValueChange = onBuscar,
+                label = { Text("Buscar por alias") },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        item {
+            FiltroChips(
+                opciones = FiltroClasificacion.entries,
+                seleccionado = filtro,
+                etiqueta = { it.etiqueta },
+                onElegir = onFiltro
+            )
+        }
+        if (filas.isEmpty()) {
+            item { Text("Nadie coincide con el filtro") }
+        }
+        items(filas, key = { it.value.id }) { fila ->
+            val participante = fila.value
+            FilaClasificacion(
+                posicion = fila.index + 1,
+                alias = participante.alias,
+                puntos = participante.puntos,
+                esYo = participante.esYo,
+                onEditar = { onEditar(participante) },
+                // A uno mismo no se le deja borrarse de la porra
+                onBorrar = if (participante.esYo) null else ({ onBorrar(participante) })
+            )
+        }
     }
 }
 
+// Igual que PantallaAltaSocio: sirve para añadir uno nuevo y para editar uno existente
 @Composable
-private fun FilaClasificacion(
-    posicion: Int,
-    nombre: String,
-    puntos: Int,
-    esYo: Boolean = false
+private fun FormularioParticipante(
+    participante: Participante,
+    editando: Boolean,
+    sePuedeGuardar: Boolean,
+    onCambio: (Participante) -> Unit,
+    onGuardar: () -> Unit,
+    onLimpiar: () -> Unit
 ) {
-    val fondo = if (esYo) MaterialTheme.colorScheme.primaryContainer else Color.Transparent
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(fondo)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = "$posicion",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.width(40.dp)
-        )
-        Text(
-            text = if (esYo) "$nombre (tú)" else nombre,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = if (esYo) FontWeight.Bold else FontWeight.Normal,
-            modifier = Modifier.weight(1f)
-        )
-        Text(
-            text = "$puntos pts",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold
-        )
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = if (editando) "Editar participante" else "Nuevo participante",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            OutlinedTextField(
+                value = participante.alias,
+                onValueChange = { onCambio(participante.copy(alias = it)) },
+                label = { Text("Alias") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            OutlinedTextField(
+                value = if (participante.puntos == 0) "" else participante.puntos.toString(),
+                onValueChange = { texto ->
+                    onCambio(participante.copy(puntos = texto.filter { it.isDigit() }.take(4).toIntOrNull() ?: 0))
+                },
+                label = { Text("Puntos") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth()
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onGuardar, enabled = sePuedeGuardar) {
+                    Text(if (editando) "Guardar cambios" else "Añadir")
+                }
+                OutlinedButton(onClick = onLimpiar) {
+                    Text(if (editando) "Cancelar" else "Limpiar")
+                }
+            }
+        }
     }
 }
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun ClasificacionPreview() {
-    Porra_damTheme { Clasificacion(alias = "JM") }
+    Porra_damTheme {
+        Clasificacion(
+            filas = DatosdePrueba.participantes.sortedByDescending { it.puntos }.withIndex().toList(),
+            total = 3,
+            formulario = Participante(),
+            editando = false,
+            sePuedeGuardar = false,
+            busqueda = "",
+            filtro = FiltroClasificacion.TODOS,
+            onCambio = {},
+            onGuardar = {},
+            onLimpiar = {},
+            onBuscar = {},
+            onFiltro = {},
+            onEditar = {},
+            onBorrar = {}
+        )
+    }
 }

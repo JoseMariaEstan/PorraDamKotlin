@@ -2,6 +2,9 @@ package org.elcampico.porra_dam.ui.componentes
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,7 +22,9 @@ fun FilaClasificacion(
     alias: String,
     puntos: Int,
     esYo: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onEditar: (() -> Unit)? = null,     // null = no se enseña el botón
+    onBorrar: (() -> Unit)? = null
 ) {
     val primario = MaterialTheme.colorScheme.primary
     Surface(
@@ -29,7 +34,7 @@ fun FilaClasificacion(
         contentColor = if (esYo) primario else MaterialTheme.colorScheme.onSurface
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            modifier = Modifier.padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -39,7 +44,7 @@ fun FilaClasificacion(
                 modifier = Modifier.width(32.dp)
             )
             Text(
-                text = alias,
+                text = if (esYo) "$alias (tú)" else alias,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (esYo) FontWeight.Bold else FontWeight.Normal,
                 modifier = Modifier.weight(1f)
@@ -49,6 +54,16 @@ fun FilaClasificacion(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
+            if (onEditar != null) {
+                IconButton(onClick = onEditar) {
+                    Icon(Icons.Default.Edit, contentDescription = "Editar")
+                }
+            }
+            if (onBorrar != null) {
+                IconButton(onClick = onBorrar) {
+                    Icon(Icons.Default.Delete, contentDescription = "Borrar")
+                }
+            }
         }
     }
 }
@@ -56,5 +71,7 @@ fun FilaClasificacion(
 @Preview(showBackground = true, widthDp = 360)
 @Composable
 private fun FilaClasificacionPreview() {
-    Porra_damTheme{FilaClasificacion(2, "JM", 30, esYo = true, modifier = Modifier.padding(16.dp)) }
+    Porra_damTheme {
+        FilaClasificacion(2, "JM", 30, esYo = true, modifier = Modifier.padding(16.dp), onEditar = {})
+    }
 }

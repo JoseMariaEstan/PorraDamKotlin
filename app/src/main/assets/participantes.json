@@ -1,0 +1,12 @@
+[
+  { "id": "1", "alias": "Lucía", "puntos": 34 },
+  { "id": "2", "alias": "Hugo", "puntos": 31 },
+  { "id": "3", "alias": "Martina", "puntos": 30 },
+  { "id": "4", "alias": "Pablo", "puntos": 28 },
+  { "id": "yo", "alias": "Tú", "puntos": 26 },
+  { "id": "6", "alias": "Sara", "puntos": 25 },
+  { "id": "7", "alias": "Álex", "puntos": 22 },
+  { "id": "8", "alias": "Paula", "puntos": 19 },
+  { "id": "9", "alias": "Adrián", "puntos": 15 },
+  { "id": "10", "alias": "Carmen", "puntos": 12 }
+]

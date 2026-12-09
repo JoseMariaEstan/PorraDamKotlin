@@ -1,0 +1,47 @@
+[
+  {
+    "id": "j1p1",
+    "jornada": 1,
+    "local": { "nombre": "Atlético Marina", "iniciales": "AM", "color": "FFB3261E" },
+    "visitante": { "nombre": "Racing Costa", "iniciales": "RC", "color": "FF1565C0" },
+    "golesLocal": 2,
+    "golesVisitante": 1,
+    "pronostico": { "local": 2, "visitante": 1 }
+  },
+  {
+    "id": "j1p2",
+    "jornada": 1,
+    "local": { "nombre": "UD Huerta", "iniciales": "UH", "color": "FF2E7D32" },
+    "visitante": { "nombre": "CF Albufera", "iniciales": "CA", "color": "FFF9A825" },
+    "golesLocal": 0,
+    "golesVisitante": 0,
+    "pronostico": { "local": 1, "visitante": 1 }
+  },
+  {
+    "id": "j1p3",
+    "jornada": 1,
+    "local": { "nombre": "Real Sierra", "iniciales": "RS", "color": "FF6A1B9A" },
+    "visitante": { "nombre": "Deportivo Faro", "iniciales": "DF", "color": "FF00838F" },
+    "golesLocal": 3,
+    "golesVisitante": 1,
+    "pronostico": { "local": 2, "visitante": 0 }
+  },
+  {
+    "id": "j1p4",
+    "jornada": 1,
+    "local": { "nombre": "SD Olivar", "iniciales": "SO", "color": "FF558B2F" },
+    "visitante": { "nombre": "CD Salinas", "iniciales": "CS", "color": "FF37474F" },
+    "golesLocal": 1,
+    "golesVisitante": 2,
+    "pronostico": null
+  },
+  {
+    "id": "j1p5",
+    "jornada": 1,
+    "local": { "nombre": "Unión Puerto", "iniciales": "UP", "color": "FFD84315" },
+    "visitante": { "nombre": "Club Almendro", "iniciales": "CL", "color": "FF4E342E" },
+    "golesLocal": null,
+    "golesVisitante": null,
+    "pronostico": { "local": 1, "visitante": 1 }
+  }
+]

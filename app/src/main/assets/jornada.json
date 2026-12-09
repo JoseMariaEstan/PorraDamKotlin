@@ -1,0 +1,32 @@
+[
+  {
+    "id": "j2p1",
+    "jornada": 2,
+    "local": { "nombre": "Atlético Marina", "iniciales": "AM", "color": "FFB3261E" },
+    "visitante": { "nombre": "UD Huerta", "iniciales": "UH", "color": "FF2E7D32" }
+  },
+  {
+    "id": "j2p2",
+    "jornada": 2,
+    "local": { "nombre": "Racing Costa", "iniciales": "RC", "color": "FF1565C0" },
+    "visitante": { "nombre": "Real Sierra", "iniciales": "RS", "color": "FF6A1B9A" }
+  },
+  {
+    "id": "j2p3",
+    "jornada": 2,
+    "local": { "nombre": "CF Albufera", "iniciales": "CA", "color": "FFF9A825" },
+    "visitante": { "nombre": "SD Olivar", "iniciales": "SO", "color": "FF558B2F" }
+  },
+  {
+    "id": "j2p4",
+    "jornada": 2,
+    "local": { "nombre": "Deportivo Faro", "iniciales": "DF", "color": "FF00838F" },
+    "visitante": { "nombre": "Unión Puerto", "iniciales": "UP", "color": "FFD84315" }
+  },
+  {
+    "id": "j2p5",
+    "jornada": 2,
+    "local": { "nombre": "CD Salinas", "iniciales": "CS", "color": "FF37474F" },
+    "visitante": { "nombre": "Club Almendro", "iniciales": "CL", "color": "FF4E342E" }
+  }
+]

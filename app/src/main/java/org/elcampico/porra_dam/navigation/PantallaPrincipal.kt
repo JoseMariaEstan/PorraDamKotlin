@@ -15,9 +15,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import org.elcampico.porra_dam.screens.Clasificacion
-import org.elcampico.porra_dam.screens.Jornada
-import org.elcampico.porra_dam.screens.Resultados
+import org.elcampico.porra_dam.ui.clasificacion.ClasificacionRuta
+import org.elcampico.porra_dam.ui.jornada.JornadaRuta
+import org.elcampico.porra_dam.ui.resultados.ResultadosRuta
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,9 +45,9 @@ fun PantallaPrincipal(alias: String, modifier: Modifier = Modifier) {
     ) { innerPadding ->
         val m = Modifier.padding(innerPadding)
         when (pestanas) {
-            Pestanas.JORNADA -> Jornada(alias = alias, modifier = m)
-            Pestanas.RESULTADOS -> Resultados(modifier = m)
-            Pestanas.CLASIFICACION -> Clasificacion(alias = alias, modifier = m)
+            Pestanas.JORNADA -> JornadaRuta(alias = alias, modifier = m)
+            Pestanas.RESULTADOS -> ResultadosRuta(modifier = m)
+            Pestanas.CLASIFICACION -> ClasificacionRuta(alias = alias, modifier = m)
         }
     }
 }
